@@ -2,57 +2,79 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10152f">
-  <meta name="description" content="لعبة عربية خفيفة: اجمع أكبر عدد من النجوم قبل انتهاء الوقت!">
-  <title>عالم مرحّب | صيّاد النجوم</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1027">
+  <meta name="description" content="بلبل — عالم افتراضي عربي للتعرف والألعاب والمشاركة">
+  <title>بلبل | عالمك العربي</title>
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
-  <script src="game.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <main class="page-shell">
-    <header class="topbar">
-      <a class="brand" href="#home" aria-label="عالم مرحب - الصفحة الرئيسية"><span class="brand-mark">✦</span> عالم مرحّب</a>
-      <span class="top-note">لعبة صغيرة، متعة كبيرة</span>
-    </header>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="القائمة الرئيسية">
+      <a class="brand" href="#world" aria-label="بلبل"><span>ب</span><strong>بلبل</strong></a>
+      <nav id="main-nav">
+        <button class="nav-item active" data-view="world"><span>⌂</span><b>العالم</b></button>
+        <button class="nav-item" data-view="avatar"><span>◉</span><b>الأفاتار</b></button>
+        <button class="nav-item" data-view="shop"><span>⌑</span><b>المتجر</b></button>
+        <button class="nav-item" data-view="rooms"><span>☷</span><b>الغرف</b></button>
+        <button class="nav-item" data-view="profile"><span>♙</span><b>ملفي</b></button>
+      </nav>
+      <button class="admin-link" data-view="admin"><span>⚙</span><b>لوحة التحكم</b></button>
+    </aside>
 
-    <section class="game-card" id="home" aria-labelledby="game-title">
-      <div class="intro">
-        <span class="eyebrow"><span class="sparkle">✧</span> تحدّي السرعة</span>
-        <h1 id="game-title">صيّاد <span>النجوم</span></h1>
-        <p>هل تستطيع جمع أكبر عدد من النجوم خلال 30 ثانية؟ اضغط على النجمة كلما ظهرت في مكان جديد!</p>
-      </div>
-
-      <div class="stats" aria-label="نتيجة اللعبة">
-        <div class="stat-box"><span class="stat-label">النقاط</span><strong id="score" aria-live="polite">٠</strong></div>
-        <div class="stat-box timer-box"><span class="stat-label">الوقت</span><strong><span id="time" aria-live="polite">٣٠</span><small>ث</small></strong></div>
-        <div class="stat-box"><span class="stat-label">أفضل نتيجة</span><strong id="best-score">٠</strong></div>
-      </div>
-
-      <div class="progress-track" role="progressbar" aria-label="الوقت المتبقي" aria-valuemin="0" aria-valuemax="30" aria-valuenow="30">
-        <div class="progress-fill" id="progress-fill"></div>
-      </div>
-
-      <div class="playfield" id="playfield" aria-label="منطقة اللعب">
-        <div class="field-message" id="field-message">
-          <span class="message-icon" aria-hidden="true">🌟</span>
-          <strong>جاهز للمغامرة؟</strong>
-          <span>اضغط ابدأ عندما تكون مستعدًا</span>
+    <main>
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="القائمة">☰</button>
+        <div>
+          <span class="greeting">أهلاً بك،</span>
+          <strong id="display-name">نور الهدى</strong>
         </div>
-        <button class="star-target" id="star-target" type="button" aria-label="اضغط لجمع النجمة" hidden>★</button>
-        <div class="game-over" id="game-over" hidden>
-          <span class="message-icon" aria-hidden="true">🎉</span>
-          <strong>انتهى الوقت!</strong>
-          <span>جمعت <b id="final-score">٠</b> نجمة. جرّب مرة أخرى!</span>
+        <div class="top-actions">
+          <button class="coin-pill" aria-label="الرصيد"><span>◆</span><b id="balance">1,250</b></button>
+          <button class="icon-button" aria-label="الإشعارات">♢<i></i></button>
         </div>
-      </div>
+      </header>
 
-      <button class="start-button" id="start-button" type="button"><span aria-hidden="true">▶</span> ابدأ اللعب</button>
-      <p class="hint">💡 تلميح: استخدم إصبعك على الهاتف أو الفأرة على الكمبيوتر.</p>
-    </section>
+      <section class="view active" id="world-view">
+        <div class="world-hero">
+          <div class="hero-copy">
+            <span class="eyebrow">المكان الخاص بك</span>
+            <h1>اكتشف عالمك <em>الممتع</em></h1>
+            <p>قابل أصدقاء جدد، زُر أماكن جميلة، وصمم عالمك على طريقتك.</p>
+            <button class="primary-button" data-view="rooms">استكشف الغرف <span>←</span></button>
+          </div>
+          <div class="hero-art" aria-label="عالم بلبل الافتراضي">
+            <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+            <div class="planet"><div class="rings"></div></div>
+            <div class="avatar"><i class="head"></i><i class="body"></i><i class="legs"></i></div>
+          </div>
+        </div>
 
-    <footer>صُنعت بحب في <span>عالم مرحّب</span> <span aria-hidden="true">♥</span></footer>
-  </main>
+        <div class="section-heading"><div><span>مكتشف اليوم</span><h2>شاهد ما يدور حولك</h2></div><button data-view="rooms">عرض الكل</button></div>
+        <div class="room-grid" id="room-grid"></div>
+
+        <div class="section-heading"><div><span>أنشطتك</span><h2>مغامرات مختارة لك</h2></div></div>
+        <div class="challenge-grid">
+          <article><span class="challenge-icon peach">★</span><div><small>تحدي يومي</small><h3>اجمع النجوم</h3><div class="mini-progress"><i style="width:65%"></i></div><b>65%</b></div><button class="circle-button" data-game="stars">‹</button></article>
+          <article><span class="challenge-icon violet">♟</span><div><small>صاحب المركز الأول</small><h3>زائر الغرف</h3><div class="mini-progress"><i style="width:40%"></i></div><b>40%</b></div><button class="circle-button" data-view="rooms">‹</button></article>
+        </div>
+      </section>
+
+      <section class="view" id="avatar-view"><div class="view-title"><span>تخصيص الأفاتار</span><h1>اصنع شخصيتك</h1></div><div class="avatar-builder"><div class="preview-avatar" id="preview-avatar"><div class="preview-head"></div><div class="preview-body"></div></div><div class="custom-options"><h2>الأسلوب</h2><div class="option-row" id="hair-options"></div><h2>ألوان ملابسك</h2><div class="option-row" id="color-options"></div><button class="primary-button" id="save-avatar">حفظ الشكل</button></div></div></section>
+
+      <section class="view" id="shop-view"><div class="view-title"><span>متجر بلبل</span><h1>اكتشف اجديدنا</h1></div><div class="shop-grid" id="shop-grid"></div></section>
+
+      <section class="view" id="rooms-view"><div class="view-title"><span>الغرف العامة</span><h1>اختر مكانك المفضل</h1></div><div class="room-grid large" id="all-rooms"></div></section>
+
+      <section class="view" id="profile-view"><div class="profile-card"><div class="profile-avatar">ن</div><div><span>عضو بلبل</span><h1 id="profile-name">نور الهدى</h1><p>جامع للنجوم • صانع للمناظر الجميلة</p></div></div><div class="profile-stats"><article><b>12</b><span>غرفة</span></article><article><b>48</b><span>صديق</span></article><article><b id="profile-coins">1,250</b><span>عملات</span></article></div></section>
+
+      <section class="view" id="admin-view"><div class="view-title"><span>لوحة المدير</span><h1>مركز الإدارة</h1></div><div class="admin-stats"><article><span>المستخدمون</span><b id="users-count">1,284</b><small>+8.4% هذا الأسبوع</small></article><article><span>نشط الآن</span><b>246</b><small>متصلون</small></article><article><span>التحذيرات</span><b>7</b><small>تحتاج مراجعة</small></article></div><div class="admin-panel"><div class="admin-heading"><h2>إدارة الغرف</h2><button class="primary-button" id="add-room">+ غرفة جديدة</button></div><div class="admin-table"><div class="table-row table-head"><b>الغرفة</b><b>الحالة</b><b>الأعضاء</b><b>الإجراء</b></div><div id="admin-rooms"></div></div></div></section>
+    </main>
+  </div>
+
+  <dialog id="game-dialog"><button class="dialog-close" aria-label="إغلاق">×</button><div class="game-header"><span>تحدي النجوم</span><strong><b id="game-score">0</b> نقطة</strong></div><div class="game-arena" id="game-arena"><button id="game-star">★</button></div><button class="primary-button" id="game-start">ابدأ التحدي</button></dialog>
   <div class="toast" id="toast" aria-live="polite"></div>
 </body>
 </html>

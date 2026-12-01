@@ -1,0 +1,12 @@
+{
+  "name": "بلبل — عالمك العربي",
+  "short_name": "بلبل",
+  "description": "عالم افتراضي عربي للتعرف والألعاب والمشاركة",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f4fb",
+  "theme_color": "#7774d8",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": []
+}
