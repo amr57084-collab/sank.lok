@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10152f">
+  <meta name="description" content="لعبة عربية خفيفة: اجمع أكبر عدد من النجوم قبل انتهاء الوقت!">
+  <title>عالم مرحّب | صيّاد النجوم</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="عالم مرحب - الصفحة الرئيسية"><span class="brand-mark">✦</span> عالم مرحّب</a>
+      <span class="top-note">لعبة صغيرة، متعة كبيرة</span>
+    </header>
+
+    <section class="game-card" id="home" aria-labelledby="game-title">
+      <div class="intro">
+        <span class="eyebrow"><span class="sparkle">✧</span> تحدّي السرعة</span>
+        <h1 id="game-title">صيّاد <span>النجوم</span></h1>
+        <p>هل تستطيع جمع أكبر عدد من النجوم خلال 30 ثانية؟ اضغط على النجمة كلما ظهرت في مكان جديد!</p>
+      </div>
+
+      <div class="stats" aria-label="نتيجة اللعبة">
+        <div class="stat-box"><span class="stat-label">النقاط</span><strong id="score" aria-live="polite">٠</strong></div>
+        <div class="stat-box timer-box"><span class="stat-label">الوقت</span><strong><span id="time" aria-live="polite">٣٠</span><small>ث</small></strong></div>
+        <div class="stat-box"><span class="stat-label">أفضل نتيجة</span><strong id="best-score">٠</strong></div>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-label="الوقت المتبقي" aria-valuemin="0" aria-valuemax="30" aria-valuenow="30">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="playfield" id="playfield" aria-label="منطقة اللعب">
+        <div class="field-message" id="field-message">
+          <span class="message-icon" aria-hidden="true">🌟</span>
+          <strong>جاهز للمغامرة؟</strong>
+          <span>اضغط ابدأ عندما تكون مستعدًا</span>
+        </div>
+        <button class="star-target" id="star-target" type="button" aria-label="اضغط لجمع النجمة" hidden>★</button>
+        <div class="game-over" id="game-over" hidden>
+          <span class="message-icon" aria-hidden="true">🎉</span>
+          <strong>انتهى الوقت!</strong>
+          <span>جمعت <b id="final-score">٠</b> نجمة. جرّب مرة أخرى!</span>
+        </div>
+      </div>
+
+      <button class="start-button" id="start-button" type="button"><span aria-hidden="true">▶</span> ابدأ اللعب</button>
+      <p class="hint">💡 تلميح: استخدم إصبعك على الهاتف أو الفأرة على الكمبيوتر.</p>
+    </section>
+
+    <footer>صُنعت بحب في <span>عالم مرحّب</span> <span aria-hidden="true">♥</span></footer>
+  </main>
+  <div class="toast" id="toast" aria-live="polite"></div>
+</body>
+</html>
